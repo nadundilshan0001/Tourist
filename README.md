@@ -1,19 +1,20 @@
+
 # Tourist — Sri Lanka Travel Website
 
 Custom Sri Lanka itineraries for every budget. Built with **Next.js 15**, **Tailwind CSS**, **Supabase** and deployed on **Vercel**.
 
 ## Tech Stack
 
-| Layer | Choice |
-|-------|--------|
-| Framework | Next.js 15 (App Router) |
-| Styling | Tailwind CSS |
-| Database | Supabase Postgres |
-| Auth | Supabase Auth |
-| Storage | Supabase Storage |
-| Email | Resend |
-| Hosting | Vercel |
-| Validation | Zod + React Hook Form |
+| Layer      | Choice                  |
+| ---------- | ----------------------- |
+| Framework  | Next.js 15 (App Router) |
+| Styling    | Tailwind CSS            |
+| Database   | Supabase Postgres       |
+| Auth       | Supabase Auth           |
+| Storage    | Supabase Storage        |
+| Email      | Resend                  |
+| Hosting    | Vercel                  |
+| Validation | Zod + React Hook Form   |
 
 ## Getting Started
 
@@ -27,6 +28,7 @@ npm install
 
 ### 2. Configure environment variables
 
+
 ```bash
 cp .env.example .env.local
 # Fill in your Supabase, Resend and other values
@@ -36,17 +38,20 @@ cp .env.example .env.local
 
 Open your Supabase project → SQL Editor and run:
 
+
 ```
 supabase/migrations/0001_initial_schema.sql
 ```
 
 ### 4. Run locally
 
+
 ```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000)
+
 
 ## Project Structure
 

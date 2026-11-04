@@ -97,3 +97,4 @@ export const travelPlanSchema = z.object({
 });
 
 export type TravelPlanInput = z.infer<typeof travelPlanSchema>;
+

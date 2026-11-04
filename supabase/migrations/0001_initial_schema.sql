@@ -201,3 +201,4 @@ create trigger set_travel_plans_updated_at
 create trigger set_trip_requests_updated_at
   before update on trip_requests
   for each row execute function update_updated_at_column();
+

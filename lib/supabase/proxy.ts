@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 /**
- * Refreshes the Supabase session in middleware and redirects
+ * Refreshes the Supabase session in the proxy and redirects
  * unauthenticated users away from /admin/* routes.
  */
 export async function updateSession(request: NextRequest) {

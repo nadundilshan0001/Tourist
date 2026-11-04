@@ -15,10 +15,10 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-surface/95 backdrop-blur-sm shadow-sm">
+    <header className="sticky top-0 z-50 shadow-sm backdrop-blur-sm" style={{ backgroundColor: 'color-mix(in srgb, var(--color-surface) 95%, transparent)' }}>
       <div className="container-tight flex items-center justify-between h-16">
         {/* Logo */}
-        <Link href="/" className="text-primary-700 font-bold text-xl tracking-tight">
+        <Link href="/" className="font-bold text-xl tracking-tight" style={{ color: 'var(--color-primary-700)' }}>
           Tourist
         </Link>
 
@@ -28,7 +28,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-text-primary hover:text-primary-700 transition"
+              className="text-sm font-medium transition" style={{ color: 'var(--color-text-primary)' }}
             >
               {link.label}
             </Link>
@@ -40,7 +40,7 @@ export default function Header() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden p-2 rounded-lg text-text-primary"
+          className="md:hidden p-2 rounded-lg" style={{ color: 'var(--color-text-primary)' }}
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -50,12 +50,12 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-gray-100 bg-surface px-4 py-4 flex flex-col gap-4">
+        <div className="md:hidden border-t border-gray-100 px-4 py-4 flex flex-col gap-4" style={{ backgroundColor: 'var(--color-surface)' }}>
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-text-primary"
+              className="text-sm font-medium" style={{ color: 'var(--color-text-primary)' }}
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -69,3 +69,4 @@ export default function Header() {
     </header>
   );
 }
+

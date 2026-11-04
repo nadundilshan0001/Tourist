@@ -1,63 +1,164 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --color-primary: #0B4F8A;
-    --color-accent: #BFE3F7;
-    --color-background: #F5F8FC;
-    --color-surface: #FFFFFF;
-    --color-text: #0F1E2E;
-    --color-text-muted: #6B7E9B;
-  }
+/* ─── Design Tokens (Tailwind v4 @theme) ──────────────────────────────────── */
+@theme {
+  /* Primary blue palette */
+  --color-primary:     #0B4F8A;
+  --color-primary-50:  #E8F3FC;
+  --color-primary-100: #DCEBF8;
+  --color-primary-200: #BFE3F7;
+  --color-primary-300: #90CAEF;
+  --color-primary-400: #5AAEE5;
+  --color-primary-500: #2E91D6;
+  --color-primary-600: #1A73B8;
+  --color-primary-700: #0B4F8A;
+  --color-primary-800: #0A3D6E;
+  --color-primary-900: #0F1E2E;
 
+  /* Accent */
+  --color-accent:      #BFE3F7;
+  --color-accent-dark: #0F1E2E;
+
+  /* Surfaces & text */
+  --color-background:  #F5F8FC;
+  --color-surface:     #FFFFFF;
+  --color-text-primary: #0F1E2E;
+  --color-text-muted:   #6B7E9B;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-xl:  1rem;
+  --radius-2xl: 1.5rem;
+}
+
+/* ─── Base styles ─────────────────────────────────────────────────────────── */
+@layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-background text-text-primary font-sans antialiased;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold leading-tight;
+    font-weight: 700;
+    line-height: 1.2;
   }
 
-  /* Focus rings for accessibility */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    outline: 2px solid var(--color-primary-700);
+    outline-offset: 2px;
   }
 }
 
+/* ─── Utility classes ─────────────────────────────────────────────────────── */
 @layer utilities {
   .container-tight {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
   }
+
+  @media (min-width: 640px)  { .container-tight { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .container-tight { padding-inline: 2rem;   } }
 
   .section-padding {
-    @apply py-16 md:py-24;
+    padding-block: 4rem;
   }
 
+  @media (min-width: 768px) { .section-padding { padding-block: 6rem; } }
+
+  /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-primary-700 text-white px-6 py-3 text-sm font-semibold shadow-sm transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 min-h-[44px];
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--color-primary-700);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    transition: background-color 150ms;
+    min-height: 44px;
+    text-decoration: none;
   }
+  .btn-primary:hover { background-color: var(--color-primary-800); }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center rounded-full bg-accent text-accent-dark px-6 py-3 text-sm font-semibold shadow-sm transition hover:bg-primary-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 min-h-[44px];
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-dark);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    transition: background-color 150ms;
+    min-height: 44px;
+    text-decoration: none;
   }
+  .btn-accent:hover { background-color: var(--color-primary-200); }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center rounded-full border-2 border-primary-700 text-primary-700 px-6 py-3 text-sm font-semibold transition hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 min-h-[44px];
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 2px solid var(--color-primary-700);
+    color: var(--color-primary-700);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 150ms;
+    min-height: 44px;
+    text-decoration: none;
+    background-color: transparent;
   }
+  .btn-outline:hover { background-color: var(--color-primary-50); }
 
+  /* Card */
   .card {
-    @apply bg-surface rounded-2xl shadow-sm overflow-hidden transition hover:shadow-md;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+    overflow: hidden;
+    transition: box-shadow 150ms;
   }
+  .card:hover { box-shadow: 0 4px 12px 0 rgb(0 0 0 / 0.12); }
 
+  /* Form inputs */
   .input-field {
-    @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder:text-text-muted;
+    width: 100%;
+    border-radius: var(--radius-xl);
+    border: 1px solid #d1d5db;
+    background-color: #fff;
+    padding: 0.75rem 1rem;
+    color: var(--color-text-primary);
+    font-size: 0.875rem;
   }
+  .input-field:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 2px var(--color-primary-500);
+  }
+  .input-field::placeholder { color: var(--color-text-muted); }
 
   .label {
-    @apply block text-sm font-medium text-text-primary mb-1;
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
   }
 }
