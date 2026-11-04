@@ -23,6 +23,10 @@
 # misc
 .DS_Store
 *.pem
+*.mp4
+*.webm
+public/videos/*
+!public/videos/.gitkeep
 
 # debug
 npm-debug.log*

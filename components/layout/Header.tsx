@@ -1,4 +1,3 @@
-// Placeholder layout components — will be fleshed out in subsequent phases
 'use client';
 
 import Link from 'next/link';
@@ -15,11 +14,25 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 shadow-sm backdrop-blur-sm" style={{ backgroundColor: 'color-mix(in srgb, var(--color-surface) 95%, transparent)' }}>
+    <header
+      className="sticky top-0 z-50 shadow-sm"
+      style={{ backgroundColor: 'var(--color-surface)' }}
+    >
       <div className="container-tight flex items-center justify-between h-16">
         {/* Logo */}
-        <Link href="/" className="font-bold text-xl tracking-tight" style={{ color: 'var(--color-primary-700)' }}>
-          Tourist
+        <Link href="/" className="flex items-baseline gap-0.5">
+          <span
+            className="text-xl font-bold tracking-tight"
+            style={{ color: 'var(--color-primary-900)' }}
+          >
+            tourist
+          </span>
+          <span
+            className="text-xl font-bold"
+            style={{ color: 'var(--color-primary-500)' }}
+          >
+            .
+          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -28,19 +41,25 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium transition" style={{ color: 'var(--color-text-primary)' }}
+              className="text-sm font-semibold uppercase tracking-wide transition-colors hover:opacity-70"
+              style={{ color: 'var(--color-text-primary)', letterSpacing: '0.06em' }}
             >
               {link.label}
             </Link>
           ))}
-          <Link href="/plan-my-trip" className="btn-primary">
-            Plan a Trip
+          <Link
+            href="/plan-my-trip"
+            className="btn-primary"
+            style={{ letterSpacing: '0.04em', fontWeight: 700, fontSize: '0.75rem' }}
+          >
+            PLAN A TRIP
           </Link>
         </nav>
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden p-2 rounded-lg" style={{ color: 'var(--color-text-primary)' }}
+          className="md:hidden p-2 rounded-lg"
+          style={{ color: 'var(--color-text-primary)' }}
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -50,23 +69,30 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-gray-100 px-4 py-4 flex flex-col gap-4" style={{ backgroundColor: 'var(--color-surface)' }}>
+        <div
+          className="md:hidden border-t border-gray-100 px-4 py-5 flex flex-col gap-5"
+          style={{ backgroundColor: 'var(--color-surface)' }}
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium" style={{ color: 'var(--color-text-primary)' }}
+              className="text-sm font-semibold uppercase tracking-wide"
+              style={{ color: 'var(--color-text-primary)' }}
               onClick={() => setOpen(false)}
             >
               {link.label}
             </Link>
           ))}
-          <Link href="/plan-my-trip" className="btn-primary w-full text-center" onClick={() => setOpen(false)}>
-            Plan a Trip
+          <Link
+            href="/plan-my-trip"
+            className="btn-primary text-center"
+            onClick={() => setOpen(false)}
+          >
+            PLAN A TRIP
           </Link>
         </div>
       )}
     </header>
   );
 }
-
