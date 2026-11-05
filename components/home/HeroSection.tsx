@@ -22,9 +22,13 @@ export default function HeroSection({
           <source src={videoUrl} type="video/mp4" />
         </video>
 
-        {/* Dark/Blue Overlay to preserve text contrast */}
+        {/* Dark/Blue Overlay: very subtle, light left-to-right fade so video is bright and natural */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-primary-950/90 via-primary-900/75 to-primary-950/40 backdrop-blur-[1px]"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to right, rgba(10, 25, 47, 0.55) 0%, rgba(10, 25, 47, 0.38) 25%, rgba(10, 25, 47, 0.16) 48%, transparent 70%, transparent 100%)',
+          }}
           aria-hidden="true"
         />
       </div>
@@ -69,11 +73,12 @@ export default function HeroSection({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
+              className="drop-shadow-sm"
             >
-              <p className="text-primary-100 text-lg mb-2 font-medium">
+              <p className="text-white text-lg mb-2 font-medium drop-shadow-sm">
                 Personalised journeys for every budget.
               </p>
-              <p className="text-primary-200 text-base mb-10">
+              <p className="text-primary-100 text-base mb-10 drop-shadow-sm">
                 From airport arrival to your final adventure.
               </p>
             </motion.div>
