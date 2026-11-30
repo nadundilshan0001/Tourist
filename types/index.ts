@@ -1,3 +1,5 @@
+import type { InterestValue, TransportValue, TravelStyleValue } from '@/lib/data/trip-options';
+
 // ─── Destination ───────────────────────────────────────────────────────────────
 export interface Destination {
   id: string;
@@ -68,15 +70,8 @@ export interface Testimonial {
 
 // ─── Trip Request ───────────────────────────────────────────────────────────────
 export type TripRequestStatus = 'new' | 'contacted' | 'quoted' | 'confirmed' | 'closed';
-export type TravelInterest =
-  | 'wildlife'
-  | 'beaches'
-  | 'culture'
-  | 'hiking'
-  | 'trains'
-  | 'food'
-  | 'relaxation'
-  | 'other';
+export type TravelInterest = InterestValue;
+export type { TravelStyleValue as TravelStyle, TransportValue as TransportPreference };
 
 export interface TripRequest {
   id: string;
@@ -88,9 +83,12 @@ export interface TripRequest {
   adults: number;
   children: number;
   budget_per_person?: number;
+  total_budget?: number;
   currency?: string;
   interests: TravelInterest[];
   comfort_level?: ComfortLevel;
+  travel_style?: TravelStyleValue;
+  transport_preference?: TransportValue;
   destinations_of_interest: string[];
   plan_id?: string;
   notes?: string;

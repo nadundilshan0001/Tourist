@@ -2,6 +2,7 @@
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/ui/WhatsAppButton';
+import MotionProvider from '@/components/ui/MotionProvider';
 
 export default function PublicLayout({
   children,
@@ -9,12 +10,14 @@ export default function PublicLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <Header />
-      <main>{children}</main>
-      <Footer />
+    <MotionProvider>
+      {/* Column layout keeps the footer at the bottom on short pages */}
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </div>
       <WhatsAppButton />
-    </>
+    </MotionProvider>
   );
 }
-

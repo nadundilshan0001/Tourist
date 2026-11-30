@@ -1,156 +1,184 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
+import Image from '@/components/ui/SiteImage';
+import { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ArrowUpRight, CalendarDays, MapPin } from 'lucide-react';
+import { PLACES, POPULAR_PLACES, type PlaceInfo } from '@/lib/data/destinations';
+import { cn } from '@/lib/utils';
 
-// Curated Sri Lanka destination imagery (can be replaced with Supabase or local assets)
-const destinations = [
-  {
-    slug: 'sigiriya',
-    name: 'Sigiriya',
-    tagline: 'Ancient wonders',
-    image: '/images/destinations/sigiriya.jpg',
-  },
-  {
-    slug: 'ella',
-    name: 'Ella',
-    tagline: 'Mountains and railways',
-    image: '/images/destinations/ella.jpg',
-  },
-  {
-    slug: 'kandy',
-    name: 'Kandy',
-    tagline: 'Culture and heritage',
-    image: '/images/destinations/kandy.jpg',
-  },
-  {
-    slug: 'south-coast',
-    name: 'South Coast',
-    tagline: 'Beaches and relaxation',
-    image: '/images/destinations/south-coast.jpg',
-  },
-  {
-    slug: 'yala',
-    name: 'Yala',
-    tagline: 'Wildlife safaris',
-    image: '/images/destinations/yala.jpg',
-  },
-  {
-    slug: 'hill-country',
-    name: 'Hill Country',
-    tagline: 'Tea trails and scenery',
-    image: '/images/destinations/hill-country.jpg',
-  },
+const MotionLink = motion.create(Link);
+
+// Bento layout spans for the 6 popular destinations (4-col grid on desktop)
+const SPANS = [
+  'lg:col-span-2 lg:row-span-2', // Sigiriya — hero tile
+  'lg:col-span-1 lg:row-span-1',
+  'lg:col-span-1 lg:row-span-2',
+  'lg:col-span-1 lg:row-span-1',
+  'lg:col-span-2 lg:row-span-1',
+  'lg:col-span-2 lg:row-span-1',
 ];
 
 export default function FeaturedDestinations() {
   return (
-    <section className="section-padding" style={{ backgroundColor: 'var(--color-surface)' }}>
-      <div className="container-tight">
-        {/* Header with FadeIn */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-10"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-3" style={{ color: 'var(--color-text-primary)' }}>
-            Destinations worth the journey
-          </h2>
-          <p style={{ color: 'var(--color-text-muted)' }}>
-            Inspiration for personalised Sri Lankan itineraries.
-          </p>
-        </motion.div>
+    <section className="section-padding relative overflow-hidden bg-sand">
+      {/* Decorative blobs */}
+      <div aria-hidden className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-saffron/20 blur-3xl" />
+      <div aria-hidden className="absolute -bottom-40 -left-24 w-[28rem] h-[28rem] rounded-full bg-primary-300/20 blur-3xl" />
 
-        {/* Grid with staggered card appearances & interactive hover */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { staggerChildren: 0.12 },
-            },
-          }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {destinations.map((dest) => (
+      <div className="container-wide relative">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.7 }}
+          >
+            <p className="eyebrow text-lanka-orange mb-3">
+              <span className="h-px w-8 bg-lanka-orange" /> Popular destinations
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-900 leading-[1.05]">
+              Destinations worth <br className="hidden sm:block" />
+              <span className="italic text-lanka-orange">the journey</span>
+            </h2>
+          </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="max-w-sm text-text-muted"
+          >
+            Eight UNESCO World Heritage sites, 1,600 km of coastline and a new landscape every
+            couple of hours. Hover a card to peek inside.
+          </motion.p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[260px] gap-4 md:gap-5">
+          {POPULAR_PLACES.map((p, i) => (
             <motion.div
-              key={dest.slug}
-              variants={{
-                hidden: { opacity: 0, y: 30 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] },
-                },
-              }}
-              whileHover={{ y: -8, transition: { duration: 0.25 } }}
-              className="h-full"
+              key={p.slug}
+              initial={{ opacity: 0, y: 50, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className={cn(SPANS[i])}
             >
-              <Link
-                href={`/destinations/${dest.slug}`}
-                className="group block card h-full border border-gray-100/70 shadow-sm hover:shadow-xl transition-all duration-300"
-              >
-                {/* Image with zoom effect */}
-                <div className="relative h-56 overflow-hidden bg-gray-100">
-                  <Image
-                    src={dest.image}
-                    alt={dest.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  />
-                  {/* Name overlay at bottom of image */}
-                  <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
-                    <p className="text-white font-bold text-lg leading-tight transition-transform duration-300 group-hover:translate-x-1">
-                      {dest.name}
-                    </p>
-                    <p className="text-white/80 text-xs mt-0.5">{dest.tagline}</p>
-                  </div>
-                </div>
-
-                {/* Below-image label */}
-                <div className="p-4 flex items-center justify-between">
-                  <div>
-                    <p
-                      className="text-xs font-bold uppercase tracking-wider"
-                      style={{ color: 'var(--color-primary-700)' }}
-                    >
-                      {dest.name}
-                    </p>
-                    <p className="text-sm mt-0.5" style={{ color: 'var(--color-text-muted)' }}>
-                      {dest.tagline}
-                    </p>
-                  </div>
-                  <span className="text-xs font-semibold text-primary-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Explore →
-                  </span>
-                </div>
-              </Link>
+              <DestinationTile place={p} index={i} large={i === 0} />
             </motion.div>
           ))}
-        </motion.div>
+        </div>
+      </div>
 
-        {/* View all link */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-12 text-center"
+      {/* Marquee of every destination */}
+      <div className="relative mt-16 overflow-hidden border-y border-primary-900/10 py-5 bg-white/60">
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {[...PLACES, ...PLACES].map((p, i) => (
+            <Link
+              key={`${p.slug}-${i}`}
+              href={`/destinations/${p.slug}`}
+              className="flex items-center gap-4 px-6 font-display text-2xl md:text-3xl text-primary-900/80 hover:text-lanka-orange transition-colors whitespace-nowrap"
+            >
+              {p.name}
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-saffron" />
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="container-wide mt-10 text-center">
+        <Link
+          href="/destinations"
+          className="group inline-flex items-center gap-2 font-semibold text-primary-900 border-b-2 border-saffron pb-1 hover:gap-3 transition-all"
         >
-          <Link
-            href="/destinations"
-            className="btn-outline inline-flex hover:scale-105 transition-transform"
-          >
-            View all destinations
-          </Link>
-        </motion.div>
+          View all {PLACES.length} destinations
+          <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
       </div>
     </section>
+  );
+}
+
+function DestinationTile({ place, index, large }: { place: PlaceInfo; index: number; large?: boolean }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rx = useSpring(useTransform(py, [0, 1], [6, -6]), { stiffness: 200, damping: 20 });
+  const ry = useSpring(useTransform(px, [0, 1], [-6, 6]), { stiffness: 200, damping: 20 });
+  const glowX = useTransform(px, (v) => `${v * 100}%`);
+  const glowY = useTransform(py, (v) => `${v * 100}%`);
+  const spotlight = useTransform(
+    [glowX, glowY],
+    ([x, y]) => `radial-gradient(400px circle at ${x} ${y}, rgba(255,190,41,0.25), transparent 45%)`
+  );
+
+  const onMove = (e: React.PointerEvent) => {
+    if (!ref.current || e.pointerType !== 'mouse') return;
+    const r = ref.current.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+  };
+
+  return (
+    <MotionLink
+      ref={ref}
+      href={`/destinations/${place.slug}`}
+      onPointerMove={onMove}
+      onPointerLeave={() => {
+        px.set(0.5);
+        py.set(0.5);
+      }}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+      className="group relative block h-full rounded-3xl overflow-hidden shadow-lg shadow-primary-900/10 bg-primary-900"
+    >
+      {place.image && (
+        <Image
+          src={place.image}
+          alt={`${place.name}, Sri Lanka`}
+          fill
+          sizes={large ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'}
+          className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110"
+        />
+      )}
+      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent transition-opacity duration-500 group-hover:from-black/90 group-hover:via-black/40" />
+
+      {/* Cursor spotlight */}
+      <motion.div
+        aria-hidden
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: spotlight }}
+      />
+
+      {/* Index */}
+      <span className="absolute top-5 left-5 font-display text-sm text-white/70 tracking-widest">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <span className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white transition-all duration-500 group-hover:bg-saffron group-hover:text-primary-900 group-hover:rotate-45">
+        <ArrowUpRight size={18} />
+      </span>
+
+      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-saffron mb-2">
+          <MapPin size={12} /> {place.region}
+        </p>
+        <h3 className={cn('font-display font-bold text-white leading-tight', large ? 'text-4xl md:text-5xl' : 'text-2xl md:text-3xl')}>
+          {place.name}
+        </h3>
+        <p className="text-white/80 text-sm mt-1">{place.tagline}</p>
+
+        {/* Reveal on hover */}
+        <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500 ease-out">
+          <div className="overflow-hidden">
+            <p className={cn('text-white/75 text-sm mt-3 leading-relaxed', !large && 'line-clamp-3')}>
+              {place.description}
+            </p>
+            <p className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-white bg-white/15 backdrop-blur-md rounded-full px-3 py-1.5">
+              <CalendarDays size={12} /> Best: {place.bestTime}
+            </p>
+          </div>
+        </div>
+      </div>
+    </MotionLink>
   );
 }

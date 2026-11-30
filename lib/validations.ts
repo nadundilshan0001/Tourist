@@ -1,41 +1,36 @@
 import { z } from 'zod';
+import { INTEREST_VALUES, TRANSPORT_VALUES, TRAVEL_STYLE_VALUES } from '@/lib/data/trip-options';
+import { PLACE_BY_SLUG } from '@/lib/data/destinations';
 
 // ─── Enquiry / Trip Request ────────────────────────────────────────────────────
 export const tripRequestSchema = z
   .object({
-    name: z.string().min(2, 'Full name is required'),
-    email: z.string().email('A valid email is required'),
-    whatsapp: z.string().optional(),
-    arrival_date: z.string().optional(),
-    departure_date: z.string().optional(),
-    adults: z.coerce.number().int().min(1, 'At least 1 adult is required'),
-    children: z.coerce.number().int().min(0).default(0),
-    budget_per_person: z.coerce.number().positive().optional(),
-    currency: z.string().optional(),
-    interests: z
-      .array(
-        z.enum([
-          'wildlife',
-          'beaches',
-          'culture',
-          'hiking',
-          'trains',
-          'food',
-          'relaxation',
-          'other',
-        ])
-      )
+    name: z.string().trim().min(2, 'Full name is required').max(120),
+    email: z.string().trim().email('A valid email is required'),
+    whatsapp: z.string().trim().max(40).optional(),
+    country: z.string().trim().max(80).optional(),
+    arrival_date: z.string().min(1, 'Arrival date is required'),
+    departure_date: z.string().min(1, 'Departure date is required'),
+    adults: z.coerce.number().int().min(1, 'At least 1 adult is required').max(100),
+    children: z.coerce.number().int().min(0).max(100).default(0),
+    total_budget: z.coerce.number().positive('Total budget is required').max(10_000_000),
+    currency: z.string().default('USD'),
+    interests: z.array(z.enum(INTEREST_VALUES)).min(1, 'Choose at least one interest'),
+    travel_style: z.enum(TRAVEL_STYLE_VALUES),
+    transport_preference: z.enum(TRANSPORT_VALUES),
+    destinations_of_interest: z
+      .array(z.string().refine((s) => !!PLACE_BY_SLUG[s], 'Unknown destination'))
+      .max(30)
       .default([]),
-    comfort_level: z.enum(['budget', 'mid-range', 'premium']).optional(),
-    destinations_of_interest: z.array(z.string()).default([]),
-    plan_id: z.string().optional(),
-    notes: z.string().optional(),
+    suggest_destinations: z.boolean().default(false),
+    itinerary: z.string().max(120).optional(),
+    notes: z.string().max(3000).optional(),
     // Honeypot — must remain empty
     _honey: z.string().max(0, 'Bot detected').optional(),
   })
   .refine(
-    (data) => data.email || data.whatsapp,
-    { message: 'Provide at least one contact method (email or WhatsApp)', path: ['email'] }
+    (data) => data.destinations_of_interest.length > 0 || data.suggest_destinations,
+    { message: 'Choose at least one place, or let us suggest', path: ['destinations_of_interest'] }
   )
   .refine(
     (data) => {
