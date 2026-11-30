@@ -1,261 +1,56 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Send, CheckCircle2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import Image from '@/components/ui/SiteImage';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Clock, Gift, ShieldCheck } from 'lucide-react';
+import PlanTripButton from '@/components/ui/PlanTripButton';
+import { IMG } from '@/lib/data/photos';
+
+const PROMISES = [
+  { icon: Gift, text: 'Free, no-obligation quote' },
+  { icon: Clock, text: 'Custom itinerary in 24–48 hours' },
+  { icon: ShieldCheck, text: 'No payment to enquire' },
+];
 
 export default function CtaBanner() {
-  const router = useRouter();
-
-  const [formData, setFormData] = useState({
-    name: '',
-    contact: '',
-    arrivalDate: '',
-    departureDate: '',
-    travellers: '',
-    budget: '',
-    interests: '',
-    comfort: 'mid-range',
-  });
-
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-
-    try {
-      // Send to our backend enquiry API
-      const res = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.contact.includes('@') ? formData.contact : 'contact@tourist.lk',
-          whatsapp: formData.contact.includes('@') ? '' : formData.contact,
-          arrival_date: formData.arrivalDate || undefined,
-          departure_date: formData.departureDate || undefined,
-          adults: parseInt(formData.travellers) || 2,
-          budget_per_person: parseFloat(formData.budget.replace(/[^0-9.]/g, '')) || undefined,
-          comfort_level: formData.comfort,
-          notes: `Interests: ${formData.interests}`,
-        }),
-      });
-
-      if (res.ok) {
-        setSubmitted(true);
-        setTimeout(() => {
-          router.push('/plan-my-trip/thank-you');
-        }, 1200);
-      } else {
-        router.push('/plan-my-trip/thank-you');
-      }
-    } catch {
-      router.push('/plan-my-trip/thank-you');
-    } finally {
-      setLoading(false);
-    }
-  };
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
 
   return (
-    <section
-      className="py-20 md:py-28 relative overflow-hidden border-t border-gray-200/60"
-      style={{ backgroundColor: 'var(--color-background)' }}
-    >
-      <div className="container-tight max-w-4xl mx-auto px-4 sm:px-6">
-        {/* Section Heading with FadeIn */}
+    <section ref={ref} className="relative overflow-hidden py-28 md:py-40 bg-primary-950">
+      <motion.div className="absolute inset-[-15%_0]" style={{ y }}>
+        <Image src={IMG['couples']} alt="" fill sizes="100vw" className="object-cover" />
+      </motion.div>
+      <div className="absolute inset-0 bg-linear-to-r from-primary-950/95 via-primary-950/75 to-primary-950/40" />
+
+      <div className="container-wide relative">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-10 text-left"
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl"
         >
-          <h2
-            className="text-3xl md:text-5xl font-extrabold tracking-tight mb-3"
-            style={{ color: 'var(--color-primary-900)' }}
-          >
-            Plan your Sri Lankan escape
-          </h2>
-          <p className="text-sm md:text-base" style={{ color: 'var(--color-text-muted)' }}>
-            Tell us your travel ideas and we will prepare a custom itinerary and quotation for you.
+          <p className="eyebrow text-saffron mb-4">
+            <span className="h-px w-8 bg-saffron" /> Your island is waiting
           </p>
-        </motion.div>
-
-        {/* White Form Card matching design concept with smooth entrance */}
-        <motion.div
-          initial={{ opacity: 0, y: 35, scale: 0.98 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="rounded-3xl p-6 sm:p-10 md:p-12 shadow-md border border-gray-200/80 hover:shadow-xl transition-shadow duration-300"
-          style={{ backgroundColor: 'var(--color-surface)' }}
-        >
-          {submitted ? (
-            <div className="py-12 text-center">
-              <CheckCircle2 size={56} className="text-green-500 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Request received!</h3>
-              <p className="text-sm text-gray-600">
-                Redirecting you to our confirmation page...
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit}>
-              {/* Form Title */}
-              <div className="mb-8">
-                <h3
-                  className="text-lg md:text-xl font-extrabold uppercase tracking-wider mb-1.5"
-                  style={{ color: 'var(--color-primary-800)' }}
-                >
-                  GET MY PERSONALISED TRIP PLAN
-                </h3>
-                <p className="text-xs md:text-sm text-gray-500">
-                  No instant payment. We prepare a custom quotation for you.
-                </p>
-              </div>
-
-              {/* Form Fields Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7">
-                {/* Your name */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Your name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Full name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none"
-                  />
-                </div>
-
-                {/* Email / WhatsApp */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Email / WhatsApp
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Contact details"
-                    value={formData.contact}
-                    onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none"
-                  />
-                </div>
-
-                {/* Arrival date */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Arrival date
-                  </label>
-                  <input
-                    type="date"
-                    value={formData.arrivalDate}
-                    onChange={(e) => setFormData({ ...formData, arrivalDate: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none"
-                  />
-                </div>
-
-                {/* Departure date */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Departure date
-                  </label>
-                  <input
-                    type="date"
-                    min={formData.arrivalDate || undefined}
-                    value={formData.departureDate}
-                    onChange={(e) => setFormData({ ...formData, departureDate: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none"
-                  />
-                </div>
-
-                {/* Number of travellers */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Number of travellers
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Adults / children"
-                    value={formData.travellers}
-                    onChange={(e) => setFormData({ ...formData, travellers: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none"
-                  />
-                </div>
-
-                {/* Budget per person */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Budget per person
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="USD or preferred currency"
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none"
-                  />
-                </div>
-
-                {/* Travel interests */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Travel interests
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Wildlife, beaches, culture..."
-                    value={formData.interests}
-                    onChange={(e) => setFormData({ ...formData, interests: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none"
-                  />
-                </div>
-
-                {/* Preferred comfort */}
-                <div>
-                  <label className="block text-xs md:text-sm font-bold text-gray-900 mb-2">
-                    Preferred comfort
-                  </label>
-                  <select
-                    value={formData.comfort}
-                    onChange={(e) => setFormData({ ...formData, comfort: e.target.value })}
-                    className="w-full rounded-xl border-0 bg-gray-100/80 px-4 py-3.5 text-sm text-gray-900 focus:bg-white focus:ring-2 focus:ring-primary-500 transition-all outline-none cursor-pointer"
-                  >
-                    <option value="budget">Budget (Guesthouses / scenic trains)</option>
-                    <option value="mid-range">Mid-range (3-4 star hotels & private AC car)</option>
-                    <option value="premium">Premium (Luxury villas & boutique resorts)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <div className="mt-8 pt-4">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="submit"
-                  disabled={loading}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-9 py-4 text-xs md:text-sm font-extrabold uppercase tracking-widest text-white shadow-md hover:shadow-xl transition cursor-pointer"
-                  style={{ backgroundColor: 'var(--color-primary-900)' }}
-                >
-                  {loading ? (
-                    'Preparing...'
-                  ) : (
-                    <>
-                      REQUEST MY CUSTOM ITINERARY
-                      <Send size={15} />
-                    </>
-                  )}
-                </motion.button>
-              </div>
-            </form>
-          )}
+          <h2 className="font-display text-5xl md:text-7xl font-bold text-white leading-[1.02] mb-6">
+            Plan your <span className="italic text-gradient-gold">Sri Lankan</span> escape
+          </h2>
+          <p className="text-white/75 text-lg mb-10 max-w-lg">
+            Tell us your dates, budget and dream places. Our local team turns it into a day-by-day itinerary
+            with a transparent quotation — made just for you.
+          </p>
+          <PlanTripButton href="/plan-my-trip" size="lg" label="Plan My Trip" sublabel="Takes about 2 minutes" />
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            {PROMISES.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2 text-sm text-white/80">
+                <Icon size={16} className="text-saffron" /> {text}
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </section>
