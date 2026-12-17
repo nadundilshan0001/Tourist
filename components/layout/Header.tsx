@@ -47,9 +47,9 @@ export default function Header() {
 
       <div className="container-wide flex items-center justify-between h-16">
         {/* Logo */}
-        <Link href="/" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="Budget Roam home" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
           <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-br from-saffron to-lanka-orange text-primary-900 shadow-md transition-transform duration-500 group-hover:rotate-[360deg]">
-            <span className="font-display text-lg font-bold leading-none">t</span>
+            <span className="font-display text-lg font-bold leading-none">B</span>
           </span>
           <span className="flex items-baseline">
             <span
@@ -58,9 +58,9 @@ export default function Header() {
                 transparent ? 'text-white' : 'text-primary-900'
               )}
             >
-              tourist
+              Budget
             </span>
-            <span className="text-xl font-bold text-saffron">.</span>
+            <span className="text-xl font-bold tracking-tight text-saffron">Roam</span>
           </span>
         </Link>
 

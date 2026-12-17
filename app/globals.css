@@ -366,3 +366,11 @@
   justify-content: center;
   color: #1A73E8;
 }
+/* Compact maps: small one-line credit that doesn't cover the island */
+.rm-compact .leaflet-control-attribution {
+  font-size: 9px;
+  line-height: 1.4;
+  padding: 0 4px;
+  white-space: nowrap;
+  background: rgb(255 255 255 / 0.75);
+}

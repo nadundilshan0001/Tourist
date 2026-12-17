@@ -21,7 +21,7 @@ const testimonials = [
     country: 'Germany',
     rating: 5,
     message:
-      'Tourist planned our honeymoon in Sri Lanka perfectly. The itinerary balanced adventure and relaxation exactly how we asked.',
+      'Budget Roam planned our honeymoon in Sri Lanka perfectly. The itinerary balanced adventure and relaxation exactly how we asked.',
     initials: 'JL',
   },
   {

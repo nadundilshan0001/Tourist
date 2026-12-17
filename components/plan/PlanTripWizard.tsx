@@ -688,13 +688,10 @@ export default function PlanTripWizard() {
 
       {/* Live summary */}
       <aside className="hidden lg:block sticky top-24">
-        <div className="rounded-[2rem] bg-primary-950 text-white p-6 overflow-hidden relative">
-          <div aria-hidden className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-lanka-orange/20 blur-3xl" />
-          <p className="eyebrow text-saffron mb-4 relative">Your trip so far</p>
-          <div className="relative">
-            <RouteMap stops={route} labels="hover" className="mx-auto h-72 w-full max-w-[220px]" />
-          </div>
-          <ul className="relative mt-4 space-y-2.5 text-sm">
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <p className="mb-3 text-sm font-semibold text-gray-900">Your trip so far</p>
+          <RouteMap stops={route} labels="hover" compact className="h-[380px] w-full" />
+          <ul className="mt-4 divide-y divide-gray-100 text-sm">
             <SummaryItem icon={CalendarDays} label={nights ? `${nights} nights` : 'Dates not set'} />
             <SummaryItem icon={Users} label={`${travellers} traveller${travellers > 1 ? 's' : ''}`} />
             <SummaryItem icon={Wallet} label={`$${form.budget.toLocaleString()}${nights ? ` · ${TIER_INFO[tier].label}` : ''}`} />
@@ -853,9 +850,9 @@ function Review({ label, value, onEdit }: { label: string; value: string; onEdit
 
 function SummaryItem({ icon: Icon, label }: { icon: typeof MapPin; label: string }) {
   return (
-    <li className="flex items-center gap-3 text-white/85">
-      <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
-        <Icon size={15} className="text-saffron" />
+    <li className="flex items-center gap-3 py-2.5 text-gray-700">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
+        <Icon size={15} />
       </span>
       {label}
     </li>

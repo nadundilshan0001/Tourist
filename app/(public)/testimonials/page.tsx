@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Testimonials',
-  description: 'Read real reviews from travellers who explored Sri Lanka with Tourist.',
+  description: 'Read real reviews from travellers who explored Sri Lanka with Budget Roam.',
 };
 
 export default function TestimonialsPage() {

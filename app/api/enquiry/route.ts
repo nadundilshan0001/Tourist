@@ -117,7 +117,7 @@ export async function POST(request: Request) {
         )
         .join('');
       const { error } = await resend.emails.send({
-        from: process.env.RESEND_FROM_EMAIL || 'Tourist <onboarding@resend.dev>',
+        from: process.env.RESEND_FROM_EMAIL || 'Budget Roam <onboarding@resend.dev>',
         to: adminEmail,
         replyTo: d.email,
         subject: `New trip request: ${d.name} · ${nights} nights · USD ${d.total_budget.toLocaleString()}`,

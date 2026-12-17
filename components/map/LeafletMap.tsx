@@ -71,6 +71,15 @@ function FitIsland({ focus }: { focus: [number, number] | null }) {
   return null;
 }
 
+/** Drop Leaflet's own "Leaflet" credit prefix; the OpenStreetMap credit stays (licence requirement). */
+function AttributionPrefix() {
+  const map = useMap();
+  useEffect(() => {
+    map.attributionControl?.setPrefix(false);
+  }, [map]);
+  return null;
+}
+
 /** Fast flat-earth distance — plenty accurate for animation pacing. */
 function segLen(a: [number, number], b: [number, number]) {
   const dLat = b[0] - a[0];
@@ -178,6 +187,7 @@ export default function LeafletMap({
   highlight = null,
   className,
   labels,
+  compact = false,
 }: RouteMapProps) {
   const alwaysLabel = (labels ?? (stops.length <= 6 ? 'always' : 'hover')) === 'always';
   const route = useRoadRoute(stops, loop);
@@ -188,7 +198,9 @@ export default function LeafletMap({
   const focus = useMemo<[number, number] | null>(() => (single ? [single.lat, single.lng] : null), [single]);
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl border border-gray-200 ${className ?? 'h-96'}`}>
+    <div
+      className={`relative overflow-hidden rounded-2xl border border-gray-200 ${compact ? 'rm-compact' : ''} ${className ?? 'h-96'}`}
+    >
       <MapContainer
         bounds={SRI_LANKA_BOUNDS}
         maxBounds={MAX_BOUNDS}
@@ -197,8 +209,10 @@ export default function LeafletMap({
         minZoom={6}
         maxZoom={16}
         scrollWheelZoom={false}
+        zoomControl={!compact}
         className="h-full w-full z-0"
       >
+        <AttributionPrefix />
         <TileLayer attribution={TILE_ATTRIBUTION} url={TILE_URL} />
         <FitIsland focus={focus} />
 

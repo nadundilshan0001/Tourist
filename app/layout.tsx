@@ -17,14 +17,14 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Tourist | Personalised Sri Lanka Travel',
-    template: '%s | Tourist',
+    default: 'Budget Roam | Personalised Sri Lanka Travel',
+    template: '%s | Budget Roam',
   },
   description:
     'Custom Sri Lanka itineraries for every budget. Tell us your plans and we build your perfect trip — no booking required, just a free quote.',
   keywords: ['Sri Lanka travel', 'custom itinerary', 'Sri Lanka tourism', 'travel consultant'],
   openGraph: {
-    title: 'Tourist | Personalised Sri Lanka Travel',
+    title: 'Budget Roam | Personalised Sri Lanka Travel',
     description: 'Explore more. Spend smarter. Personalised journeys for every budget.',
     type: 'website',
     locale: 'en_US',
