@@ -49,7 +49,7 @@ export async function GET(request: Request) {
     try {
       const res = await fetch(`${base}/${coordString}?overview=full&geometries=geojson`, {
         signal: AbortSignal.timeout(12_000),
-        headers: { 'User-Agent': 'tourist-website/1.0' },
+        headers: { 'User-Agent': 'budget-roam-website/1.0' },
       });
       if (!res.ok) continue;
       const data = await res.json();

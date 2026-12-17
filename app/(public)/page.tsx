@@ -13,7 +13,7 @@ import TestimonialsSection from '@/components/home/TestimonialsSection';
 import CtaBanner from '@/components/home/CtaBanner';
 
 export const metadata: Metadata = {
-  title: 'Tourist | Personalised Sri Lanka Travel',
+  title: 'Budget Roam | Personalised Sri Lanka Travel',
   description:
     'Custom Sri Lanka itineraries for every budget. Tell us your plans and we build your perfect trip — no booking required, just a free quote.',
 };

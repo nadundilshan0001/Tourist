@@ -30,12 +30,12 @@ export default function Footer() {
       <div className="container-wide grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr] lg:gap-12">
         {/* Brand */}
         <div>
-          <Link href="/" className="mb-4 inline-flex items-center gap-2">
+          <Link href="/" aria-label="Budget Roam home" className="mb-4 inline-flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-br from-saffron to-lanka-orange text-primary-900 shadow-md">
-              <span className="font-display text-lg font-bold leading-none">t</span>
+              <span className="font-display text-lg font-bold leading-none">B</span>
             </span>
             <span className="text-xl font-bold tracking-tight">
-              tourist<span className="text-saffron">.</span>
+              Budget<span className="text-saffron">Roam</span>
             </span>
           </Link>
           <p className="mb-6 max-w-xs text-sm leading-relaxed text-white/65">
@@ -120,7 +120,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-wide flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {year} Tourist. All rights reserved.</span>
+          <span>© {year} Budget Roam. All rights reserved.</span>
           <div className="flex gap-6">
             <Link href="/credits" className="transition-colors hover:text-white">
               Photo credits

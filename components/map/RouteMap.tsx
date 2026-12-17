@@ -22,6 +22,8 @@ export interface RouteMapProps {
    * hover/highlight only (best for small maps). Default: always for ≤ 6 stops.
    */
   labels?: 'always' | 'hover';
+  /** Small-map mode: no zoom buttons, compact one-line credit */
+  compact?: boolean;
 }
 
 // Leaflet touches `window`, so it only loads in the browser.

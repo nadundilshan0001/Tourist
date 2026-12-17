@@ -12,7 +12,7 @@ export default function AdminLoginPage() {
           Admin login
         </h1>
         <p className="text-sm mb-6" style={{ color: 'var(--color-text-muted)' }}>
-          Tourist dashboard
+          Budget Roam dashboard
         </p>
         <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
           Full login form coming in Phase 3.

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       </h1>
       <div className="prose text-sm space-y-4" style={{ color: 'var(--color-text-muted)' }}>
         <p>
-          Tourist collects only the personal information you provide in enquiry and feedback
+          Budget Roam collects only the personal information you provide in enquiry and feedback
           forms (name, email, WhatsApp number). This data is used solely to prepare and deliver
           your custom travel quotation.
         </p>
